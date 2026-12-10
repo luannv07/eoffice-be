@@ -1,0 +1,27 @@
+endpoint,method,role,doc_state,http_status
+/documents/{id}/details,GET,USER,DRAFT,500
+/documents/{id}/details,GET,USER2,DRAFT,500
+/documents/{id}/details,GET,REVIEWER,DRAFT,500
+/documents/{id}/details,GET,LEADER,DRAFT,403
+/documents/{id}/details,GET,CLERK,DRAFT,403
+/documents/{id}/details,GET,ADMIN,DRAFT,200
+/documents/{id}/details,GET,USER,SUBMITTED,500
+/documents/{id}/details,GET,USER2,SUBMITTED,500
+/documents/{id}/details,GET,REVIEWER,SUBMITTED,500
+/documents/{id}/details,GET,LEADER,SUBMITTED,403
+/documents/{id}/details,GET,CLERK,SUBMITTED,403
+/documents/{id}/details,GET,ADMIN,SUBMITTED,200
+/documents/{id}/details,GET,USER,APPROVED,500
+/documents/{id}/details,GET,USER2,APPROVED,500
+/documents/{id}/details,GET,REVIEWER,APPROVED,500
+/documents/{id}/details,GET,LEADER,APPROVED,403
+/documents/{id}/details,GET,CLERK,APPROVED,403
+/documents/{id}/details,GET,ADMIN,APPROVED,200
+/documents/{id}/details,GET,USER,PUBLISHED,500
+/documents/{id}/details,GET,USER2,PUBLISHED,500
+/documents/{id}/details,GET,REVIEWER,PUBLISHED,500
+/documents/{id}/details,GET,LEADER,PUBLISHED,200
+/documents/{id}/details,GET,CLERK,PUBLISHED,200
+/documents/{id}/details,GET,ADMIN,PUBLISHED,200
+BOLA USER2->doc34,GET,USER2,DRAFT,500
+State machine invalid approve,POST,USER,DRAFT,400
