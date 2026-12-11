@@ -192,3 +192,18 @@ Notes: (a) “0” is after the same `--ignore-unfixed` + `.trivyignore` filteri
 - [x] Application builds (`mvn clean verify` — BUILD SUCCESS), 1848 tests pass (baseline 1844 + 4 new), no regressions.
 - [x] Re-scans performed with before/after counts: Trivy fs 35→0 vulns / 2→0 secrets, Trivy image 0 remaining (with the documented ignorefile policy), OWASP Dependency-Check BUILD SUCCESS at CVSS ≥ 9.
 - [x] Everything not fixed is explicitly documented above with root cause and owner/next step.
+
+---
+
+## 8. Addendum (2026-12-11, post-push CI verification)
+
+Pushing `d747c8f` surfaced one CI-only reliability issue (on top of §6.5): Pipeline 3 attempts 1–2 failed at the Trivy step with Maven Central **HTTP 429 (`Retry-After: 1800`)** while Trivy resolved the new Boot 3.5.16 BOM imports (`spring-integration-bom:6.5.10`) on a cold `~/.m2` cache (the `setup-java` cache key is the POM hash, which the upgrade invalidated). Pipeline 2 for the same commit succeeded and deployed normally.
+
+Fix (commit `2cb6c0f`): Pipeline 3 gained step **“3b. Preload Maven cache for Trivy”**, which runs `mvn -B -q dependency:resolve` (up to 3 attempts, 45s backoff, non-fatal on persistent failure) before the Trivy scan so Trivy resolves the effective POM from the local cache instead of Maven Central; the populated cache is then saved by `setup-java` for subsequent scheduled runs.
+
+CI verification after the fix:
+
+- Pipeline 3 run `48712810323` on `2cb6c0f`: **success** — steps 3b, 4 (Trivy), 7 (OWASP) and 8 (gate) all pass.
+- Pipeline 2 runs `48712391686` (`d747c8f`) and `48712784587` (`2cb6c0f`): **success** (build, Docker image, Heroku release, health check).
+- Pipeline 4 (ZAP) run `48712708145` on the deployed `d747c8f` was still in progress at the time of writing; it is the confirming live-environment check for §5.4.
+- `codegraph index` was re-run for this repo after each push (450 files), per workspace policy.
