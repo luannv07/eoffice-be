@@ -46,6 +46,28 @@ jobs:
           sudo apt-get install -y trivy
           trivy --version
 
+      - name: 3b. Preload Maven cache for Trivy
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Trivy resolves the POM parent/BOM imports itself. On a cold Maven
+          # cache it fetches them from Maven Central and can die with HTTP 429
+          # on shared runner IPs (observed 2026-12-11 after the Boot 3.5.16
+          # upgrade invalidated the setup-java cache key). Populate ~/.m2
+          # first so Trivy resolves the effective POM locally; the populated
+          # cache is then saved by setup-java for subsequent scheduled runs.
+          for attempt in 1 2 3; do
+            if mvn -B -q dependency:resolve; then
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "[WARN] dependency:resolve failed after 3 attempts; continuing - Trivy will try to resolve remotely."
+            else
+              echo "[WARN] dependency:resolve attempt ${attempt} failed (likely a Maven Central 429); retrying in 45s..."
+              sleep 45
+            fi
+          done
+
       - name: 4. Full Trivy scan (filesystem)
         shell: bash
         run: |
