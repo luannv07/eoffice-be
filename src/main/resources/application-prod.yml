@@ -24,6 +24,10 @@ spring:
 
 server:
   port: 8080
+  # TLS is terminated at the platform router (Heroku/Cloudflare); trusting the
+  # forwarded headers makes Spring generate https URLs and write the
+  # Strict-Transport-Security header on secure (forwarded) requests.
+  forward-headers-strategy: framework
 
 eoffice:
   jwt:

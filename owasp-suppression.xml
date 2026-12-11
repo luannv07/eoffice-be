@@ -2,8 +2,10 @@
 <!--
   OWASP Dependency-Check suppression file — eoffice-be
   Mirrors .trivyignore risk-accepted exceptions (review by 2027-01-09, ticket: BOOT4-UPGRADE).
-  Context: Spring Boot 3.4.13 / Framework 6.2.19 / Security 6.5.11 / AI 1.0.9.
-  OSS fix line is 7.0.9 (Boot 4.x); 6.2.20 is Enterprise-only.
+  Context: Spring Boot 3.5.16 / Framework 6.2.19 / Security 6.5.11 / AI 1.1.8
+  (upgraded 2026-12-11, see SECURITY_FIX_REPORT.md).
+  OSS fix line for the remaining Framework CVEs is 7.0.9 (Boot 4.x);
+  6.2.19 is the last 6.2.x release on Maven Central.
   Each CVE below was assessed NOT REACHABLE in eoffice-be (Spring MVC servlet
   stack, JWT auth, PostgreSQL/H2). Permanent fix: upgrade to Spring Boot 4.x.
   Wired in: .github/workflows/pipeline-3-scheduled-deep-security-scan.yml
@@ -92,5 +94,18 @@
       a DOMPurify >= 3.5.0. Review by 2027-01-09.
     ]]></notes>
     <cve>CVE-2026-144292</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      CVE-2026-59281 (spring-web XSS via Errors.getFieldErrors() HTML rendering,
+      MEDIUM): exploitation requires HTML rendering of field errors with HTML
+      escaping enabled. eoffice-be returns validation errors only as JSON
+      (@RestControllerAdvice GlobalExceptionHandler -> BaseResponse,
+      application/json + nosniff); no view template engine and no
+      HtmlUtils/setHtmlEscape usage in src/main. Fixed only in Framework
+      7.0.9 (Boot 4.x); 6.2.19 is the last 6.2.x release on Maven Central.
+      Not reachable. Review by 2027-01-09.
+    ]]></notes>
+    <cve>CVE-2026-59281</cve>
   </suppress>
 </suppressions>

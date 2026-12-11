@@ -22,7 +22,9 @@ public class UserAuditLogResponse {
 	String username;
 	@Schema(description = "User-Agent của client", example = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/139.0")
 	String userAgent;
-	@Schema(description = "IP của client", example = "10.10.5.24")
+	// No example value: client IPs are internal addressing details and must not
+	// be published in the public OpenAPI document (OWASP ZAP: Private IP Disclosure).
+	@Schema(description = "IP của client")
 	String clientIp;
 	@Schema(description = "URI được gọi", example = "/api/v1/org-nodes")
 	String requestUri;

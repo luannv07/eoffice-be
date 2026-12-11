@@ -20,7 +20,7 @@ import java.time.Instant;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class LoginResponse {
 
-	@Schema(description = "Access token JWT dùng cho header Authorization: Bearer <token>", example = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAxIiwidXNlcm5hbWUiOiJhZG1pbiJ9.xK9f...")
+	@Schema(description = "Access token JWT dùng cho header Authorization: Bearer <token>", example = "<access-token>")
 	String accessToken;
 
 	@JsonIgnore

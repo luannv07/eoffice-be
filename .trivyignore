@@ -9,9 +9,11 @@
 CVE-2026-47884
 
 # --- Risk-accepted exceptions (review by 2027-01-09, ticket: BOOT4-UPGRADE) ---
-# Context: Spring Boot 3.4.13 / Framework 6.2.19 / Security 6.5.11 / AI 1.0.9.
-# OSS fix line is 7.0.9 (Boot 4.x); 6.2.20 is Enterprise-only, so no free patch exists
-# on the 6.2.x line. Each CVE below was assessed NOT REACHABLE in eoffice-be
+# Context: Spring Boot 3.5.16 / Framework 6.2.19 / Security 6.5.11 / AI 1.1.8
+# (upgraded 2026-12-11, see SECURITY_FIX_REPORT.md). OSS fix line for the
+# remaining Framework CVEs is 7.0.9 (Boot 4.x); 6.2.19 is the last 6.2.x
+# release on Maven Central, so no free patch exists on the 6.2.x line.
+# Each CVE below was assessed NOT REACHABLE in eoffice-be
 # (Spring MVC servlet stack, JWT auth, PostgreSQL/H2, no Cassandra/LDAP/SSE/
 # XsltView/WebFlux-functional/tool-calling usage in src/main). Permanent fix:
 # upgrade to Spring Boot 4.x / Framework 7.0.9.
@@ -65,3 +67,13 @@ CVE-2026-59318
 # Rationale: bundled inside swagger-ui jar used only for interactive API docs (/swagger-ui.html).
 # eoffice-be is a pure JSON REST API backend; not reachable in application data flow.
 CVE-2026-144292
+
+# CVE-2026-59281: XSS via Errors.getFieldErrors() HTML rendering (spring-web 6.2.19, MEDIUM).
+# Rationale (not-reachable): exploitation requires rendering field errors as HTML with
+# HTML escaping enabled. eoffice-be returns validation errors only as JSON
+# (@RestControllerAdvice GlobalExceptionHandler -> BaseResponse, application/json +
+# X-Content-Type-Options: nosniff); no view template engine, no HtmlUtils/setHtmlEscape
+# usage in src/main (verified by grep). Fixed only in Framework 7.0.9 (Boot 4.x);
+# 6.2.19 is the last 6.2.x release on Maven Central.
+# Expires: 2027-01-09 | Ticket: BOOT4-UPGRADE
+CVE-2026-59281

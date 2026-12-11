@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.13</version>
+        <version>3.5.16</version>
         <relativePath/>
     </parent>
 
@@ -19,13 +19,28 @@
 
     <properties>
         <java.version>21</java.version>
-        <spring-framework.version>6.2.19</spring-framework.version>
+        <!-- Spring Framework (6.2.19) and Spring Security (6.5.11) are
+             intentionally NOT pinned here: they are managed by the Spring Boot
+             3.5.16 BOM (spring-boot-dependencies), which already selects those
+             exact versions. Tomcat is the exception: the Boot 3.5.16 BOM lags
+             at 10.1.55 while Trivy reports CRITICAL CVEs fixed in 10.1.59, so
+             the previous 10.1.59 pin is retained as a BOM property override.
+             See SECURITY_FIX_REPORT.md (2026-12-11). -->
         <tomcat.version>10.1.59</tomcat.version>
-        <spring-security.version>6.5.11</spring-security.version>
-        <spring-ai.version>1.0.9</spring-ai.version>
-        <springdoc.version>2.10.0</springdoc.version>
+        <spring-ai.version>1.1.8</spring-ai.version>
+        <springdoc.version>2.10.1</springdoc.version>
         <jjwt.version>0.12.6</jjwt.version>
         <lombok.version>1.18.36</lombok.version>
+        <!-- Targeted BOM property overrides: smallest versions >= the fixed
+             versions reported by Trivy for the Boot 3.5.16-managed defaults
+             (Jackson 2.21.4, PostgreSQL 42.7.11, Log4j 2.24.3,
+             commons-lang3 3.17.0). All other managed versions (Framework,
+             Security, Micrometer 1.15.12, Logback 1.5.34, Spring Data) come
+             from the Spring Boot BOM unchanged. -->
+        <jackson-bom.version>2.21.7</jackson-bom.version>
+        <postgresql.version>42.7.12</postgresql.version>
+        <log4j2.version>2.25.5</log4j2.version>
+        <commons-lang3.version>3.18.0</commons-lang3.version>
     </properties>
 
     <dependencies>
@@ -119,7 +134,7 @@
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
-            <version>3.0.2</version>
+            <version>3.0.8</version>
         </dependency>
         <dependency>
             <groupId>org.bouncycastle</groupId>

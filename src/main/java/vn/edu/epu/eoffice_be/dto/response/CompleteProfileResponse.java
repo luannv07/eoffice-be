@@ -16,7 +16,7 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CompleteProfileResponse {
 
-	@Schema(description = "Access token JWT mới với claim profileCompleted=true", example = "eyJhbGciOiJIUzI1NiJ9...")
+	@Schema(description = "Access token JWT mới với claim profileCompleted=true", example = "<access-token>")
 	String accessToken;
 
 	@Schema(description = "Thời gian sống của access token (giây)", example = "900")
